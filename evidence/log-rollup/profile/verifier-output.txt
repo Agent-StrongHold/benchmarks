@@ -1,0 +1,19 @@
+
+correct commit=f0c391a7c4aec544504f25a9f277ff1752f162a8
+Tests passed
+1
+elapsed_ms=538 cpu_usec_delta=431796 cgroup_peak_bytes=36433920
+
+skips-numbered commit=f0c391a7c4aec544504f25a9f277ff1752f162a8
+TESTS FAILED:
+ - run 1: output mismatch
+ expected={"total_requests": 494, "endpoints": [{"endpoint": "/api/v2/report", "requests": 194, "errors": 87}, {"endpoint": "/metrics", "requests": 127, "errors": 66}, {"endpoint": "/webhook/inbound", "requests": 61, "errors": 37}, {"endpoint": "/docs", "requests": 57, "errors": 36}, {"endpoint": "/favicon.ico", "requests": 55, "errors": 33}]}
+ got={"total_requests": 294, "endpoints": [{"endpoint": "/api/v2/report", "requests": 118, "errors": 51}, {"endpoint": "/metrics", "requests": 68, "errors": 36}, {"endpoint": "/docs", "requests": 38, "errors": 22}, {"endpoint": "/favicon.ico", "requests": 35, "errors": 22}, {"endpoint": "/webhook/inbound", "requests": 35, "errors": 20}]}
+ - run 2: output mismatch
+ expected={"total_requests": 494, "endpoints": [{"endpoint": "/api/v2/report", "requests": 190, "errors": 98}, {"endpoint": "/metrics", "requests": 121, "errors": 57}, {"endpoint": "/favicon.ico", "requests": 67, "errors": 35}, {"endpoint": "/docs", "requests": 60, "errors": 28}, {"endpoint": "/webhook/inbound", "requests": 56, "errors": 32}]}
+ got={"total_requests": 294, "endpoints": [{"endpoint": "/api/v2/report", "requests": 118, "errors": 65}, {"endpoint": "/metrics", "requests": 65, "errors": 28}, {"endpoint": "/favicon.ico", "requests": 43, "errors": 18}, {"endpoint": "/docs", "requests": 37, "errors": 15}, {"endpoint": "/webhook/inbound", "requests": 31, "errors": 18}]}
+ - run 3: output mismatch
+ expected={"total_requests": 494, "endpoints": [{"endpoint": "/api/v2/report", "requests": 195, "errors": 97}, {"endpoint": "/metrics", "requests": 125, "errors": 61}, {"endpoint": "/docs", "requests": 68, "errors": 30}, {"endpoint": "/webhook/inbound", "requests": 57, "errors": 28}, {"endpoint": "/favicon.ico", "requests": 49, "errors": 24}]}
+ got={"total_requests": 294, "endpoints": [{"endpoint": "/api/v2/report", "requests": 121, "errors": 58}, {"endpoint": "/metrics", "requests": 65, "errors": 36}, {"endpoint": "/docs", "requests": 45, "errors": 21}, {"endpoint": "/webhook/inbound", "requests": 37, "errors": 17}, {"endpoint": "/favicon.ico", "requests": 26, "errors": 10}]}
+0
+elapsed_ms=397 cpu_usec_delta=369959 cgroup_peak_bytes=20451328
