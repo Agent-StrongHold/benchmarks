@@ -4,4 +4,4 @@ Independent engineering tasks for evaluating terminal agents. Each task lives un
 
 | Task | What it measures | Validation |
 | --- | --- | --- |
-| [Log rollup](tasks/log-rollup/) | Parse rotated access logs and aggregate errors per endpoint | Standalone Docker sample; native Harbor validation not established |
+| [Log rollup](tasks/log-rollup/) | Parse rotated access logs and aggregate errors per endpoint | Harbor 0.27.0: oracle 1.0, nop 0.0, zero trial exceptions ([verifier outputs](evidence/log-rollup/)) |

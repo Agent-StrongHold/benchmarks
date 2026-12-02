@@ -15,8 +15,7 @@ IP - - [timestamp] "METHOD /endpoint HTTP/1.1" STATUS SIZE "referrer" "agent"
 Create an executable script at `/usr/local/bin/rollup` that:
 
 1. Accepts exactly one argument: a directory containing log files.
-2. Reads **all** `*.log` files and **all** `*.log.gz` files in that directory
-   (recursively, including subdirectories).
+2. Recursively reads plain `*.log`, compressed `*.log.gz`, and numbered rotations such as `access.log.7.gz` (one or more decimal digits). Ignore unrelated files.
 3. Aggregates two counters per endpoint:
    - `requests`: total number of requests for the endpoint
    - `errors`: requests with an HTTP status code >= 400

@@ -63,7 +63,7 @@ def reference(base):
     counts = {}
     total = 0
     files = sorted(p for p in base.rglob("*")
-                   if p.is_file() and (p.name.endswith(".log") or p.name.endswith(".log.gz")))
+                   if p.is_file() and (re.fullmatch(r'.+\.log(?:\.(?:[0-9]+\.)?gz)?', p.name)))
     for p in files:
         opener = gzip.open if p.name.endswith(".gz") else open
         with opener(p, "rt", errors="replace") as f:
@@ -141,4 +141,5 @@ sys.exit(0)
 PYEOF
 }
 
-run_verify
+mkdir -p /logs/verifier
+if run_verify; then echo 1 > /logs/verifier/reward.txt; else echo 0 > /logs/verifier/reward.txt; fi

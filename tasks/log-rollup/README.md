@@ -1,44 +1,23 @@
-# harbor-log-rollup
+# Log rollup
 
-A standalone Docker benchmark for terminal agents. The results below are from the Docker runner, not native Harbor trials.
+Repair `/usr/local/bin/rollup` to count requests and errors across plain logs, gzip logs and numbered gzip rotations. The [ticket](instruction.md) defines the output contract. The verifier runs in a separate container and receives only the submitted executable.
 
-## Files
+## Native Harbor validation
 
-| File | Purpose |
-|------|---------|
-| `instruction.md` | The task shown to the agent |
-| `task.toml` | Task metadata, timeouts, resource limits |
-| `Dockerfile` | Environment: `python:3.12-slim` + seeded training logs (plain, gzip, nested gzip, malformed lines) |
-| `solve.sh` | Oracle solution: installs `/usr/local/bin/rollup` |
-| `test.sh` | Deterministic verifier |
+| Agent | Trials | Reward | Exceptions | Job time |
+|---|---:|---:|---:|---:|
+| oracle | 1 | 1.0 | 0 | 56 s |
+| nop | 1 | 0.0 | 0 | 13 s |
 
-## Task summary
+[Verifier stdout and reward files](../../evidence/log-rollup/) from Harbor 0.27.0 with Docker. These are individual measurements, not averaged timings or a model difficulty estimate. No frontier-model trial or model-based rubric review is reported.
 
-The agent must build `/usr/local/bin/rollup`, a CLI that recursively aggregates
-Combined-Log-Format access logs (`*.log` and `*.log.gz`) into a JSON summary
-with per-endpoint request/error counts, exact sort order, malformed-line
-tolerance, empty-directory and missing-directory behavior.
+Run from the repository root:
 
-## Verifier design (anti-shortcut)
-
-- The verifier generates a **fresh, differently-seeded log set** on every run
-  (different endpoints, status mix, directory layout, and a decoy file), so
-  hardcoding or overfitting to the image's training logs fails.
-- Expected values come from an **independent regex-based reference parser**
-  inside `test.sh`, not from reusing the oracle's parsing logic.
-- Main check is executed **3 times** (different seeds) to require
-  deterministic behavior, plus an empty-directory check and a
-  missing-directory exit-code check.
-
-## Validation results
-
-- Oracle (`solve.sh`) → verifier: **passed 3/3 consecutive runs** (`Tests passed`, exit 0)
-- No-solution negative check → verifier reports
-  `TESTS FAILED: /usr/local/bin/rollup does not exist or is not installed`, exit 1
-
-Reproduce locally:
-
-```bash
-docker build -t harbor-log-rollup .
-docker run --rm -v "$PWD:/task:ro" harbor-log-rollup bash -c "bash /task/solve.sh && bash /task/test.sh"
+```sh
+harbor run -p tasks/log-rollup -a oracle
+harbor run -p tasks/log-rollup -a nop
 ```
+
+## Verifier regression
+
+Earlier versions generated `app.log.3.gz` and nested `app.log.7.gz` but the reference parser only selected names ending in `.log` or `.log.gz`. An implementation could ignore both numbered files and pass. The [verifier](tests/test.sh) now includes their 200 requests in its expected totals for each of three fixed seeds. It also checks an empty directory and a nonexistent path.

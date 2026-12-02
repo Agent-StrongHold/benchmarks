@@ -1,4 +1,5 @@
-FROM python:3.12-slim
+FROM python:3.12-slim-bookworm@sha256:392307d22300de8b5986851a12d9176dfc0fc073e65bf6523ebd7dcbeb23564e
+WORKDIR /app
 
 # Install training data: a small set of Combined Log Format files (plain + gzipped).
 # The verification step in test.sh generates a *different* seeded log set, so a
@@ -59,5 +60,5 @@ PYEOF
 
 RUN python3 /tmp/gen_logs.py && rm /tmp/gen_logs.py && chmod -R a+rX /opt/app/logs
 
-# Ensure default tooling the task allows for is present
-RUN apt-get update && apt-get install -y --no-install-recommends gzip coreutils && rm -rf /var/lib/apt/lists/*
+# Broken starter artifact: always becomes an ordinary graded failure on nop.
+RUN printf '#!/bin/sh\nexit 1\n' > /usr/local/bin/rollup && chmod +x /usr/local/bin/rollup

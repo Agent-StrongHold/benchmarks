@@ -6,6 +6,7 @@ cat > /usr/local/bin/rollup <<'PYEOF'
 import gzip
 import json
 import pathlib
+import re
 import sys
 
 def iter_lines(directory):
@@ -14,7 +15,7 @@ def iter_lines(directory):
             with open(path, "r", errors="replace") as f:
                 for line in f:
                     yield line.rstrip("\n")
-        elif path.is_file() and path.name.endswith(".log.gz"):
+        elif path.is_file() and re.search(r'\.log\.(?:[0-9]+\.)?gz$', path.name):
             with gzip.open(path, "rt", errors="replace") as f:
                 for line in f:
                     yield line.rstrip("\n")

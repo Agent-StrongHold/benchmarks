@@ -1,0 +1,5 @@
+TESTS FAILED:
+ - run 1: stdout is not valid JSON (Expecting value: line 1 column 1 (char 0)); rc=1
+ - run 2: stdout is not valid JSON (Expecting value: line 1 column 1 (char 0)); rc=1
+ - run 3: stdout is not valid JSON (Expecting value: line 1 column 1 (char 0)); rc=1
+ - empty dir: invalid JSON (Expecting value: line 1 column 1 (char 0))
