@@ -10,7 +10,7 @@ Repair `/usr/local/bin/rollup` to count requests and errors across plain logs, g
 | oracle (two additional serial trials) | 2 | 1.0 each | 0 | 32 s combined |
 | nop | 1 | 0.0 | 0 | 13 s |
 
-[Verifier stdout and reward files](../../evidence/log-rollup/) from Harbor 0.27.0 with Docker. These are individual measurements, not averaged timings or a model difficulty estimate. Codex 0.173.0 (`openai/gpt-6.2-astra`) separately scored 1.0 in one trial with no exception (6m 20s end to end). The [sanitized agent tool log](../../evidence/log-rollup/codex-astra/tool-log.json) shows it inspecting the starter, implementing the CLI, and testing its own fixtures. No model-based rubric review was run.
+[Verifier stdout and reward files](../../evidence/log-rollup/) from Harbor 0.27.0 with Docker. These are individual measurements, not averaged timings or a model difficulty estimate. Codex 0.173.0 (`openai/gpt-6.2-astra`) separately scored 1.0 in one trial with no exception (6m 20s end to end). The [sanitized agent tool log](../../evidence/log-rollup/codex-astra/tool-log.json) shows it inspecting the starter, implementing the CLI, and testing its own fixtures. [Codex / Sol 6.0](../../evidence/log-rollup/codex-sol/tool-log.json) also scored 1.0 on its first trial with no exception (69 s agent execution, 7m 07s end to end). No model-based rubric review was run.
 
 Run from the repository root:
 
