@@ -7,6 +7,7 @@ Repair `/usr/local/bin/rollup` to count requests and errors across plain logs, g
 | Agent | Trials | Reward | Exceptions | Job time |
 |---|---:|---:|---:|---:|
 | oracle | 1 | 1.0 | 0 | 56 s |
+| oracle (two additional serial trials) | 2 | 1.0 each | 0 | 32 s combined |
 | nop | 1 | 0.0 | 0 | 13 s |
 
 [Verifier stdout and reward files](../../evidence/log-rollup/) from Harbor 0.27.0 with Docker. These are individual measurements, not averaged timings or a model difficulty estimate. No frontier-model trial or model-based rubric review is reported.
